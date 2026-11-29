@@ -520,23 +520,9 @@
             <label class="field"><span>Full name *</span><input name="name" required placeholder="e.g. Rana Khoury" /></label>
             <label class="field"><span>Phone *</span><input name="phone" required type="tel" placeholder="e.g. 03 123 456" /></label>
           </div>
-          <div class="field-row">
-            <label class="field"><span>Region *</span>
-              <select name="region" required>
-                <option value="">Select region</option>
-                <option>Beirut</option><option>Mount Lebanon</option><option>North Lebanon</option><option>South Lebanon</option><option>Bekaa</option><option>Nabatieh</option><option>Akkar</option><option>Baalbek-Hermel</option><option>Keserwan-Jbeil</option>
-              </select>
-            </label>
-            <label class="field"><span>City / Area *</span><input name="city" required placeholder="e.g. Hamra" /></label>
-          </div>
-          <label class="field"><span>Full address *</span><input name="address" required placeholder="Street, building, floor" /></label>
-          <div class="field"><span>Payment method</span>
-            <div class="radio-group">
-              <label><input type="radio" name="payment" value="Cash on Delivery" checked /><span>Cash on Delivery</span></label>
-            </div>
-          </div>
-          <label class="field"><span>Order notes</span><textarea name="notes" rows="2" placeholder="Gift wrap, delivery time, preferred tester…"></textarea></label>
-          <label class="check"><input type="checkbox" name="age" id="ageCheck" /> <span>I confirm I am 18+ (required for pheromone products)</span></label>
+          <label class="field"><span>Full address *</span><input name="address" required placeholder="City, street, building, floor" /></label>
+          <input type="hidden" name="payment" value="Cash on Delivery" />
+          <label class="field"><span>Notes (optional)</span><input name="notes" placeholder="Gift wrap, delivery time…" /></label>
           <p class="form-error" id="formError"></p>
           <button type="submit" class="btn btn--wa btn--block btn--shine">
             <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z"/></svg>
@@ -549,6 +535,7 @@
           <div class="sum-row"><span>Subtotal</span><strong id="sumSubtotal">$0</strong></div>
           <div class="sum-row"><span>Delivery</span><strong id="sumDelivery">$0</strong></div>
           <div class="sum-row sum-row--total"><span>Total</span><strong id="sumTotal">$0</strong></div>
+          <p class="pay-note">Payment: <b>Cash on delivery</b></p>
         </div>
       </div>
       <div class="success" id="successView" hidden>

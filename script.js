@@ -543,7 +543,6 @@ $("#checkoutBtn").onclick = () => {
   $("#checkoutView").hidden = false;
   $("#successView").hidden = true;
   $("#formError").textContent = "";
-  $("#ageCheck").closest(".check").style.display = cart.some(i => findP(i.id).adult) ? "" : "none";
   openModal("#checkoutModal");
 };
 
@@ -570,9 +569,7 @@ $("#checkoutForm").addEventListener("submit", e => {
   });
   const phoneOk = /^[+\d][\d\s-]{6,}$/.test((data.phone || "").trim());
   if (data.phone && !phoneOk) { form.phone.classList.add("invalid"); ok = false; }
-  const needsAge = cart.some(i => findP(i.id).adult);
   if (!ok) { $("#formError").textContent = "Please fill in all required fields correctly."; return; }
-  if (needsAge && !$("#ageCheck").checked) { $("#formError").textContent = "Please confirm you are 18+ to order pheromone products."; return; }
   $("#formError").textContent = "";
 
   const { subtotal, delivery, total } = cartTotals();
@@ -587,7 +584,7 @@ $("#checkoutForm").addEventListener("submit", e => {
     ``,
     `*Name:* ${data.name.trim()}`,
     `*Phone:* ${data.phone.trim()}`,
-    `*Address:* ${data.address.trim()}, ${data.city.trim()}, ${data.region}`,
+    `*Address:* ${data.address.trim()}`,
     `*Payment:* ${data.payment}`,
     ``,
     `*Items:*`,
@@ -596,9 +593,7 @@ $("#checkoutForm").addEventListener("submit", e => {
     `Subtotal: ${money(subtotal)}`,
     `Delivery: ${delivery ? money(delivery) : "FREE"}`,
     `*TOTAL: ${money(total)}*`,
-    data.notes?.trim() ? `\n*Notes:* ${data.notes.trim()}` : null,
-    needsAge ? `\nCustomer confirmed 18+` : null,
-  ].filter(l => l !== null).join("\n").replace(/\n{3,}/g, "\n\n");
+    data.notes?.trim() ? `\n*Notes:* ${data.notes.trim()}` : null,  ].filter(l => l !== null).join("\n").replace(/\n{3,}/g, "\n\n");
 
   const url = waLink(msg);
   $("#orderId").textContent = "#" + orderId;
