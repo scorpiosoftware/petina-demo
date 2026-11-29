@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop All Products | Petina Natural Products</title>
+  <meta name="description" content="Shop all Petina products: natural perfumes, the pheromone set and certified organic body, face and hair care. Order on WhatsApp, cash on delivery across Lebanon." />
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-shop">
+
+  <!-- ============ ANNOUNCEMENT ============ -->
+  <div class="announce">
+    <div class="announce__track">
+      <span>Free delivery all over Lebanon on orders over $50</span>
+      <span>Certified organic &amp; beauty products</span>
+      <span>Tester perfumes available</span>
+      <span>Lebanon's first pheromonic set</span>
+      <span>Order on WhatsApp: 81 658 148</span>
+      <span>Free delivery all over Lebanon on orders over $50</span>
+      <span>Certified organic &amp; beauty products</span>
+      <span>Tester perfumes available</span>
+      <span>Lebanon's first pheromonic set</span>
+      <span>Order on WhatsApp: 81 658 148</span>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.jpg" alt="Petina logo" />
+        <span class="brand__text">PETINA<small>Natural Products</small></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="index.html" class="nav__link">Home</a>
+        <a href="index.html#featured" class="nav__link">Featured</a>
+        <a href="index.html#showcase" class="nav__link">Trending</a>
+        <a href="index.html#brands" class="nav__link">Brands</a>
+        <a href="index.html#pheromone" class="nav__link">Pheromone</a>
+        <a href="shop.html" class="nav__link active" aria-current="page">Shop</a>
+        <a href="index.html#about" class="nav__link">Our Story</a>
+        <a href="index.html#reviews" class="nav__link">Reviews</a>
+        <a href="index.html#contact" class="nav__link">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="https://www.instagram.com/petina_brand/" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shop-page">
+    <!-- ============ PAGE HEADER ============ -->
+    <section class="shop-hero">
+      <div class="container">
+        <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><b>Shop</b></nav>
+        <h1 class="section-title">Shop <em>all products</em></h1>
+        <p class="shop-hero__sub">Natural perfumes, Lebanon's first pheromone set and certified organic beauty. Testers available, cash on delivery across Lebanon.</p>
+      </div>
+    </section>
+
+    <section class="container shop-layout">
+      <!-- ============ FILTERS ============ -->
+      <div class="filters-overlay" id="filtersOverlay"></div>
+      <aside class="filters-panel" id="filtersPanel" aria-label="Product filters">
+        <div class="fp-head">
+          <h2>Filters</h2>
+          <button class="close-btn" id="filtersClose" aria-label="Close filters">✕</button>
+        </div>
+
+        <div class="fp-scroll">
+          <div class="fp-search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            <input type="search" id="fSearch" placeholder="Search products, notes…" autocomplete="off" />
+          </div>
+
+          <details class="fp-group" open>
+            <summary>Category</summary>
+            <div class="fp-options" id="fCats"></div>
+          </details>
+
+          <details class="fp-group" open>
+            <summary>Brand</summary>
+            <div class="fp-options" id="fBrands"></div>
+          </details>
+
+          <details class="fp-group" open>
+            <summary>Price</summary>
+            <div class="price-range">
+              <div class="price-range__track"><span id="priceFill"></span></div>
+              <input type="range" id="fMin" aria-label="Minimum price" />
+              <input type="range" id="fMax" aria-label="Maximum price" />
+            </div>
+            <div class="price-inputs">
+              <label>Min <span>$</span><input type="number" id="fMinNum" inputmode="numeric" /></label>
+              <i></i>
+              <label>Max <span>$</span><input type="number" id="fMaxNum" inputmode="numeric" /></label>
+            </div>
+          </details>
+
+          <details class="fp-group" open>
+            <summary>Deals &amp; status</summary>
+            <div class="fp-options" id="fDeals"></div>
+          </details>
+
+          <details class="fp-group" open>
+            <summary>Rating</summary>
+            <div class="fp-options" id="fRating"></div>
+          </details>
+
+          <details class="fp-group" open>
+            <summary>Availability</summary>
+            <div class="fp-options">
+              <label class="fp-switch"><input type="checkbox" id="fStock" /><span class="fp-switch__ui"></span>In stock only</label>
+            </div>
+          </details>
+        </div>
+
+        <div class="fp-foot">
+          <button class="link-btn" id="filtersClear2">Clear all</button>
+          <button class="btn btn--primary" id="filtersApply">Show <span id="applyCount">0</span> products</button>
+        </div>
+      </aside>
+
+      <!-- ============ RESULTS ============ -->
+      <div class="shop-main">
+        <div class="shop-toolbar">
+          <button class="toolbar-filter-btn" id="filtersOpen">
+            <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+            Filters <span class="badge-count" id="activeCount" hidden>0</span>
+          </button>
+          <p class="results-count" id="resultsCount">Showing all products</p>
+          <div class="toolbar-right">
+            <label class="sort">
+              <span>Sort by</span>
+              <select id="fSort">
+                <option value="featured">Featured</option>
+                <option value="best">Best selling</option>
+                <option value="price-asc">Price: low to high</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="newest">Newest</option>
+                <option value="rating">Top rated</option>
+                <option value="discount">Biggest discount</option>
+                <option value="name">Name: A to Z</option>
+              </select>
+            </label>
+            <div class="view-toggle" role="group" aria-label="Grid density">
+              <button data-view="grid" class="active" aria-label="Large grid"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></button>
+              <button data-view="compact" aria-label="Compact grid"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="3" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="3" width="4.5" height="4.5" rx="1"/><rect x="3" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="9.75" width="4.5" height="4.5" rx="1"/><rect x="3" y="16.5" width="4.5" height="4.5" rx="1"/><rect x="9.75" y="16.5" width="4.5" height="4.5" rx="1"/><rect x="16.5" y="16.5" width="4.5" height="4.5" rx="1"/></svg></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="active-chips" id="activeChips" hidden></div>
+
+        <div class="shop-grid shop-grid--page" id="shopGrid"></div>
+
+        <div class="shop-empty-state" id="emptyState" hidden>
+          <img src="assets/logo.jpg" alt="" />
+          <h3>No products match these filters</h3>
+          <p>Try removing a filter, or ask us on WhatsApp and we'll help you find it.</p>
+          <div class="hero__cta">
+            <button class="btn btn--primary" id="emptyClear">Clear all filters</button>
+            <a class="btn btn--ghost" href="https://wa.me/96181658148" target="_blank" rel="noopener">Ask on WhatsApp</a>
+          </div>
+        </div>
+
+        <div class="load-more" id="loadMoreWrap" hidden>
+          <p id="loadMoreText">Showing 12 of 16</p>
+          <div class="load-more__bar"><span id="loadMoreBar"></span></div>
+          <button class="btn btn--ghost" id="loadMore">Load more</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="index.html" class="brand brand--light">
+          <img src="assets/logo.jpg" alt="Petina" />
+          <span class="brand__text">PETINA<small>Natural Products</small></span>
+        </a>
+        <p class="footer__about">Certified organic beauty and signature perfumes. Home of Lebanon's first pheromonic set.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="shop.html?cat=perfume">Perfumes</a>
+        <a href="shop.html?cat=pheromone">Pheromone +18</a>
+        <a href="shop.html?cat=body">Body Care</a>
+        <a href="shop.html?cat=face">Face &amp; Lips</a>
+      </div>
+      <div>
+        <h4>Petina</h4>
+        <a href="index.html#about">Our Story</a>
+        <a href="index.html#reviews">Reviews</a>
+        <a href="index.html#contact">FAQ</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <a href="https://wa.me/96181658148" target="_blank" rel="noopener">+961 81 658 148</a>
+        <a href="https://www.instagram.com/petina_brand/" target="_blank" rel="noopener">Instagram</a>
+        <span>Lebanon 🇱🇧</span>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Petina Natural Products. All rights reserved.</span>
+      <span>Demo website · Images for illustration</span>
+    </div>
+  </footer>
+
+  <!-- ============ FLOATING ============ -->
+  <a href="https://wa.me/96181658148" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+
+  <!-- ============ CART + CHECKOUT DRAWER ============ -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer__head">
+      <button class="back-btn" id="drawerBack" aria-label="Back to cart" hidden><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <h3><span id="drawerTitle">Your Cart</span> <span id="cartHeadCount">(0)</span></h3>
+      <button class="close-btn" id="closeCart" aria-label="Close">✕</button>
+    </div>
+    <div class="drawer__progress" id="drawerProgress">
+      <span class="is-on">Cart</span><i></i><span>Details</span><i></i><span>Sent</span>
+    </div>
+
+    <!-- Step 1: cart -->
+    <section class="drawer__view" id="viewCart">
+      <div class="free-ship" id="freeShip">
+        <p id="freeShipText">Add $50 more for free delivery</p>
+        <div class="free-ship__bar"><span id="freeShipBar"></span></div>
+      </div>
+      <div class="drawer__body" id="cartItems"></div>
+      <div class="drawer__foot" id="cartFoot">
+        <div class="sum-row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+        <div class="sum-row"><span>Delivery</span><strong id="cartDelivery">$4.00</strong></div>
+        <div class="sum-row sum-row--total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+        <button class="btn btn--primary btn--block btn--shine" id="checkoutBtn">Checkout</button>
+        <button class="link-btn" id="clearCart">Clear cart</button>
+      </div>
+    </section>
+
+    <!-- Step 2: details -->
+    <form class="drawer__view" id="checkoutForm" novalidate hidden>
+      <div class="drawer__body">
+        <details class="order-peek">
+          <summary>Order summary · <span id="sumCount">0 items</span></summary>
+          <div id="summaryItems" class="summary-items"></div>
+        </details>
+        <p class="muted checkout-intro">Your order will be sent to Petina on WhatsApp. Payment is cash on delivery.</p>
+        <label class="field"><span>Full name *</span><input name="name" required autocomplete="name" placeholder="e.g. Rana Khoury" /></label>
+        <label class="field"><span>Phone *</span><input name="phone" required type="tel" autocomplete="tel" placeholder="e.g. 03 123 456" /></label>
+        <label class="field"><span>Full address *</span><input name="address" required autocomplete="street-address" placeholder="City, street, building, floor" /></label>
+        <label class="field"><span>Notes (optional)</span><input name="notes" placeholder="Gift wrap, delivery time…" /></label>
+        <input type="hidden" name="payment" value="Cash on Delivery" />
+      </div>
+      <div class="drawer__foot">
+        <div class="sum-row"><span>Subtotal</span><strong id="sumSubtotal">$0</strong></div>
+        <div class="sum-row"><span>Delivery</span><strong id="sumDelivery">$0</strong></div>
+        <div class="sum-row sum-row--total"><span>Total · Cash on delivery</span><strong id="sumTotal">$0</strong></div>
+        <p class="form-error" id="formError"></p>
+        <button type="submit" class="btn btn--wa btn--block btn--shine">
+          <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z"/></svg>
+          Send Order via WhatsApp
+        </button>
+      </div>
+    </form>
+
+    <!-- Step 3: sent -->
+    <section class="drawer__view success" id="successView" hidden>
+      <div class="success__check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-16"/></svg></div>
+      <h3>Thank you</h3>
+      <p>Your order <b id="orderId"></b> is ready in WhatsApp. Press <b>Send</b> there to confirm it with Petina.</p>
+      <a href="index.html" class="btn btn--wa" id="resendWa" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a>
+      <button class="link-btn" id="continueShopping">Continue shopping</button>
+    </section>
+  </aside>
+
+  <!-- ============ QUICK VIEW MODAL ============ -->
+  <div class="modal" id="quickModal" aria-hidden="true">
+    <div class="modal__box modal__box--wide">
+      <button class="close-btn modal__close" data-close>✕</button>
+      <div class="quick" id="quickContent"></div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast"></div>
+
+  <script src="common.js"></script>
+  <script src="shop.js"></script>
+</body>
+</html>

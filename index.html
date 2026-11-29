@@ -91,7 +91,7 @@
             Testers available. Delivery across Lebanon.
           </p>
           <div class="hero__cta hero-anim" style="--d:.8s">
-            <a href="#shop" class="btn btn--primary btn--shine">
+            <a href="shop.html" class="btn btn--primary btn--shine">
               Shop Now
               <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
             </a>
@@ -145,19 +145,19 @@
           <h2 class="section-title">Rituals for every <em>you</em></h2>
         </div>
         <div class="cat-grid">
-          <a href="#shop" class="cat-card reveal" data-filter="perfume" style="--d:0s">
+          <a href="shop.html?cat=perfume" class="cat-card reveal" style="--d:0s">
             <img src="https://images.unsplash.com/photo-1543422655-ac1c6ca993ed?w=600&q=80" alt="Perfumes" />
             <div class="cat-card__body"><h3>Perfumes</h3><span>Explore →</span></div>
           </a>
-          <a href="#shop" class="cat-card reveal" data-filter="pheromone" style="--d:.1s">
+          <a href="shop.html?cat=pheromone" class="cat-card reveal" style="--d:.1s">
             <img src="https://images.unsplash.com/photo-1622618991746-fe6004db3a47?w=600&q=80" alt="Pheromone" />
             <div class="cat-card__body"><h3>Pheromone +18</h3><span>Explore →</span></div>
           </a>
-          <a href="#shop" class="cat-card reveal" data-filter="body" style="--d:.2s">
+          <a href="shop.html?cat=body" class="cat-card reveal" style="--d:.2s">
             <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600&q=80" alt="Body care" />
             <div class="cat-card__body"><h3>Body Care</h3><span>Explore →</span></div>
           </a>
-          <a href="#shop" class="cat-card reveal" data-filter="face" style="--d:.3s">
+          <a href="shop.html?cat=face" class="cat-card reveal" style="--d:.3s">
             <img src="https://images.unsplash.com/photo-1617897903246-719242758050?w=600&q=80" alt="Face and lips" />
             <div class="cat-card__body"><h3>Face &amp; Lips</h3><span>Explore →</span></div>
           </a>
@@ -264,10 +264,8 @@
           <button class="filter" data-filter="hair">Hair</button>
           <button class="filter" data-filter="sale">On Sale</button>
         </div>
-        <div class="brand-filter reveal" id="brandFilter" hidden>
-          Showing brand: <b id="brandFilterName"></b> <button class="link-btn" id="brandFilterClear">Clear</button>
-        </div>
         <div class="shop-grid" id="shopGrid"></div>
+        <div class="center reveal"><a href="shop.html" class="btn btn--ghost" id="shopAll">View all products</a></div>
       </div>
     </section>
 
@@ -327,7 +325,7 @@
             <div><strong data-count="15" data-suffix="+">0</strong><span>Natural formulas</span></div>
             <div><strong data-count="1" data-suffix="st">0</strong><span>Pheromone set in Lebanon</span></div>
           </div>
-          <a href="#shop" class="btn btn--primary btn--shine">Explore the collection</a>
+          <a href="shop.html" class="btn btn--primary btn--shine">Explore the collection</a>
         </div>
       </div>
     </section>
@@ -456,10 +454,10 @@
       </div>
       <div>
         <h4>Shop</h4>
-        <a href="#shop" data-filter-link="perfume">Perfumes</a>
-        <a href="#shop" data-filter-link="pheromone">Pheromone +18</a>
-        <a href="#shop" data-filter-link="body">Body Care</a>
-        <a href="#shop" data-filter-link="face">Face &amp; Lips</a>
+        <a href="shop.html?cat=perfume">Perfumes</a>
+        <a href="shop.html?cat=pheromone">Pheromone +18</a>
+        <a href="shop.html?cat=body">Body Care</a>
+        <a href="shop.html?cat=face">Face &amp; Lips</a>
       </div>
       <div>
         <h4>Petina</h4>
@@ -562,6 +560,7 @@
   <!-- ============ TOAST ============ -->
   <div class="toast" id="toast"></div>
 
-  <script src="script.js"></script>
+  <script src="common.js"></script>
+  <script src="home.js"></script>
 </body>
 </html>
