@@ -477,7 +477,10 @@ $$(".nav__link").forEach(l => l.addEventListener("click", () => { $("#burger").c
 const io = new IntersectionObserver(entries => entries.forEach(en => {
   if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
 }), { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
-$$(".reveal").forEach(el => io.observe(el));
+// Run after every page script has executed, so elements they render (brand tiles, etc.) are included
+const observeReveals = () => $$(".reveal:not(.in)").forEach(el => io.observe(el));
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", observeReveals);
+else setTimeout(observeReveals);
 
 // 3D tilt on product cards (desktop)
 if (matchMedia("(hover: hover)").matches) {
