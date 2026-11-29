@@ -430,13 +430,42 @@ function renderCart() {
   const left = FREE_DELIVERY_FROM - subtotal;
   $("#freeShipText").innerHTML = left > 0 ? `Add <b>${money(left)}</b> more for <b>free delivery</b>` : `You've unlocked <b>free delivery</b>`;
   $("#freeShipBar").style.width = Math.min(100, (subtotal / FREE_DELIVERY_FROM) * 100) + "%";
+  if (!cart.length && drawerStep === "checkout") setStep("cart");
 }
 
-function openCart() { $("#cartDrawer").classList.add("open"); $("#overlay").classList.add("show"); document.body.classList.add("lock"); }
-function closeCart() { $("#cartDrawer").classList.remove("open"); $("#overlay").classList.remove("show"); document.body.classList.remove("lock"); }
+/* Drawer steps: cart → checkout (details) → success */
+let drawerStep = "cart";
+function setStep(step) {
+  drawerStep = step;
+  $("#viewCart").hidden = step !== "cart";
+  $("#checkoutForm").hidden = step !== "checkout";
+  $("#successView").hidden = step !== "success";
+  $("#drawerBack").hidden = step !== "checkout";
+  $("#drawerTitle").textContent = { cart: "Your Cart", checkout: "Checkout", success: "Order ready" }[step];
+  $("#cartHeadCount").hidden = step !== "cart";
+  const idx = { cart: 0, checkout: 1, success: 2 }[step];
+  $$("#drawerProgress span").forEach((s, i) => s.classList.toggle("is-on", i <= idx));
+  $$("#drawerProgress i").forEach((s, i) => s.classList.toggle("is-on", i < idx));
+  if (step === "checkout") {
+    renderSummary();
+    $("#formError").textContent = "";
+    setTimeout(() => $("#checkoutForm [name=name]").focus({ preventScroll: true }), 350);
+  }
+}
+function openCart() {
+  if (drawerStep === "success") setStep("cart");
+  $("#cartDrawer").classList.add("open"); $("#overlay").classList.add("show"); document.body.classList.add("lock");
+}
+function closeCart() {
+  $("#cartDrawer").classList.remove("open"); $("#overlay").classList.remove("show");
+  if (!$(".modal.open")) document.body.classList.remove("lock");
+  if (drawerStep === "success") setTimeout(() => setStep("cart"), 600);
+}
 $("#cartBtn").onclick = openCart;
 $("#closeCart").onclick = closeCart;
 $("#overlay").onclick = closeCart;
+$("#drawerBack").onclick = () => setStep("cart");
+$("#continueShopping").onclick = closeCart;
 $("#clearCart").onclick = () => { cart = []; saveCart(); };
 
 $("#cartItems").addEventListener("click", e => {
@@ -536,18 +565,11 @@ document.addEventListener("keydown", e => {
 /* =========================================================
    CHECKOUT → WHATSAPP
    ========================================================= */
-$("#checkoutBtn").onclick = () => {
-  if (!cart.length) return;
-  closeCart();
-  renderSummary();
-  $("#checkoutView").hidden = false;
-  $("#successView").hidden = true;
-  $("#formError").textContent = "";
-  openModal("#checkoutModal");
-};
+$("#checkoutBtn").onclick = () => { if (cart.length) setStep("checkout"); };
 
 function renderSummary() {
-  const { subtotal, delivery, total } = cartTotals();
+  const { subtotal, delivery, total, count } = cartTotals();
+  $("#sumCount").textContent = `${count} item${count === 1 ? "" : "s"}`;
   $("#summaryItems").innerHTML = cart.map(i => {
     const p = findP(i.id);
     return `<div class="summary-item"><img src="${img(p.img, 120)}" alt="" /><div>${p.name}<small>Qty ${i.qty} × ${money(p.price)}</small></div><strong>${money(p.price * i.qty)}</strong></div>`;
@@ -593,20 +615,20 @@ $("#checkoutForm").addEventListener("submit", e => {
     `Subtotal: ${money(subtotal)}`,
     `Delivery: ${delivery ? money(delivery) : "FREE"}`,
     `*TOTAL: ${money(total)}*`,
-    data.notes?.trim() ? `\n*Notes:* ${data.notes.trim()}` : null,  ].filter(l => l !== null).join("\n").replace(/\n{3,}/g, "\n\n");
+    data.notes?.trim() ? `\n*Notes:* ${data.notes.trim()}` : null,
+  ].filter(l => l !== null).join("\n").replace(/\n{3,}/g, "\n\n");
 
   const url = waLink(msg);
   $("#orderId").textContent = "#" + orderId;
   $("#resendWa").href = url;
-  $("#checkoutView").hidden = true;
-  $("#successView").hidden = false;
   window.open(url, "_blank");
 
-  // save last order locally & reset
+  // save last order locally, empty the cart, show confirmation
   store.set("petina_last_order", { orderId, data, cart, total, date: new Date().toISOString() });
   cart = []; saveCart(); form.reset();
+  setStep("success");
 });
-$$("#checkoutForm input, #checkoutForm select").forEach(f => f.addEventListener("input", () => f.classList.remove("invalid")));
+$$("#checkoutForm input").forEach(f => f.addEventListener("input", () => f.classList.remove("invalid")));
 
 /* =========================================================
    TOAST

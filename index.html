@@ -487,66 +487,69 @@
   </a>
   <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
 
-  <!-- ============ CART DRAWER ============ -->
+  <!-- ============ CART + CHECKOUT DRAWER ============ -->
   <div class="overlay" id="overlay"></div>
   <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
     <div class="drawer__head">
-      <h3>Your Cart <span id="cartHeadCount">(0)</span></h3>
+      <button class="back-btn" id="drawerBack" aria-label="Back to cart" hidden><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <h3><span id="drawerTitle">Your Cart</span> <span id="cartHeadCount">(0)</span></h3>
       <button class="close-btn" id="closeCart" aria-label="Close">✕</button>
     </div>
-    <div class="free-ship" id="freeShip">
-      <p id="freeShipText">Add $50 more for free delivery</p>
-      <div class="free-ship__bar"><span id="freeShipBar"></span></div>
+    <div class="drawer__progress" id="drawerProgress">
+      <span class="is-on">Cart</span><i></i><span>Details</span><i></i><span>Sent</span>
     </div>
-    <div class="drawer__body" id="cartItems"></div>
-    <div class="drawer__foot" id="cartFoot">
-      <div class="sum-row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
-      <div class="sum-row"><span>Delivery</span><strong id="cartDelivery">$4.00</strong></div>
-      <div class="sum-row sum-row--total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
-      <button class="btn btn--primary btn--block btn--shine" id="checkoutBtn">Checkout</button>
-      <button class="link-btn" id="clearCart">Clear cart</button>
-    </div>
-  </aside>
 
-  <!-- ============ CHECKOUT MODAL ============ -->
-  <div class="modal" id="checkoutModal" aria-hidden="true">
-    <div class="modal__box modal__box--wide">
-      <button class="close-btn modal__close" data-close>✕</button>
-      <div class="checkout" id="checkoutView">
-        <form class="checkout__form" id="checkoutForm" novalidate>
-          <h3>Checkout</h3>
-          <p class="muted">Fill in your details and we'll send your order to Petina on WhatsApp.</p>
-          <div class="field-row">
-            <label class="field"><span>Full name *</span><input name="name" required placeholder="e.g. Rana Khoury" /></label>
-            <label class="field"><span>Phone *</span><input name="phone" required type="tel" placeholder="e.g. 03 123 456" /></label>
-          </div>
-          <label class="field"><span>Full address *</span><input name="address" required placeholder="City, street, building, floor" /></label>
-          <input type="hidden" name="payment" value="Cash on Delivery" />
-          <label class="field"><span>Notes (optional)</span><input name="notes" placeholder="Gift wrap, delivery time…" /></label>
-          <p class="form-error" id="formError"></p>
-          <button type="submit" class="btn btn--wa btn--block btn--shine">
-            <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z"/></svg>
-            Send Order via WhatsApp
-          </button>
-        </form>
-        <div class="checkout__summary">
-          <h4>Order summary</h4>
+    <!-- Step 1: cart -->
+    <section class="drawer__view" id="viewCart">
+      <div class="free-ship" id="freeShip">
+        <p id="freeShipText">Add $50 more for free delivery</p>
+        <div class="free-ship__bar"><span id="freeShipBar"></span></div>
+      </div>
+      <div class="drawer__body" id="cartItems"></div>
+      <div class="drawer__foot" id="cartFoot">
+        <div class="sum-row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+        <div class="sum-row"><span>Delivery</span><strong id="cartDelivery">$4.00</strong></div>
+        <div class="sum-row sum-row--total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+        <button class="btn btn--primary btn--block btn--shine" id="checkoutBtn">Checkout</button>
+        <button class="link-btn" id="clearCart">Clear cart</button>
+      </div>
+    </section>
+
+    <!-- Step 2: details -->
+    <form class="drawer__view" id="checkoutForm" novalidate hidden>
+      <div class="drawer__body">
+        <details class="order-peek">
+          <summary>Order summary · <span id="sumCount">0 items</span></summary>
           <div id="summaryItems" class="summary-items"></div>
-          <div class="sum-row"><span>Subtotal</span><strong id="sumSubtotal">$0</strong></div>
-          <div class="sum-row"><span>Delivery</span><strong id="sumDelivery">$0</strong></div>
-          <div class="sum-row sum-row--total"><span>Total</span><strong id="sumTotal">$0</strong></div>
-          <p class="pay-note">Payment: <b>Cash on delivery</b></p>
-        </div>
+        </details>
+        <p class="muted checkout-intro">Your order will be sent to Petina on WhatsApp. Payment is cash on delivery.</p>
+        <label class="field"><span>Full name *</span><input name="name" required autocomplete="name" placeholder="e.g. Rana Khoury" /></label>
+        <label class="field"><span>Phone *</span><input name="phone" required type="tel" autocomplete="tel" placeholder="e.g. 03 123 456" /></label>
+        <label class="field"><span>Full address *</span><input name="address" required autocomplete="street-address" placeholder="City, street, building, floor" /></label>
+        <label class="field"><span>Notes (optional)</span><input name="notes" placeholder="Gift wrap, delivery time…" /></label>
+        <input type="hidden" name="payment" value="Cash on Delivery" />
       </div>
-      <div class="success" id="successView" hidden>
-        <div class="success__check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-16"/></svg></div>
-        <h3>Thank you</h3>
-        <p>Your order <b id="orderId"></b> has been prepared and WhatsApp is opening. Just press <b>Send</b> in WhatsApp to confirm it with Petina.</p>
-        <a href="#" class="btn btn--wa" id="resendWa" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a>
-        <button class="link-btn" data-close>Continue shopping</button>
+      <div class="drawer__foot">
+        <div class="sum-row"><span>Subtotal</span><strong id="sumSubtotal">$0</strong></div>
+        <div class="sum-row"><span>Delivery</span><strong id="sumDelivery">$0</strong></div>
+        <div class="sum-row sum-row--total"><span>Total · Cash on delivery</span><strong id="sumTotal">$0</strong></div>
+        <p class="form-error" id="formError"></p>
+        <button type="submit" class="btn btn--wa btn--block btn--shine">
+          <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z"/></svg>
+          Send Order via WhatsApp
+        </button>
       </div>
-    </div>
-  </div>
+    </form>
+
+    <!-- Step 3: sent -->
+    <section class="drawer__view success" id="successView" hidden>
+      <div class="success__check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-16"/></svg></div>
+      <h3>Thank you</h3>
+      <p>Your order <b id="orderId"></b> is ready in WhatsApp. Press <b>Send</b> there to confirm it with Petina.</p>
+      <a href="#" class="btn btn--wa" id="resendWa" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a>
+      <button class="link-btn" id="continueShopping">Continue shopping</button>
+    </section>
+  </aside>
 
   <!-- ============ QUICK VIEW MODAL ============ -->
   <div class="modal" id="quickModal" aria-hidden="true">
