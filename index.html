@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petina Natural Products — Perfumes & Organic Beauty</title>
+  <meta name="description" content="Petina Natural Products — Lebanon's first pheromonic perfume set, certified organic beauty products and perfume testers. Order via WhatsApp." />
+  <link rel="icon" href="assets/logo.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300;400;500;600&family=Amiri:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader">
+    <div class="preloader__inner">
+      <img src="assets/logo.jpg" alt="Petina" class="preloader__logo" />
+      <div class="preloader__bar"><span></span></div>
+    </div>
+  </div>
+
+  <!-- ============ ANNOUNCEMENT ============ -->
+  <div class="announce">
+    <div class="announce__track">
+      <span>Free delivery all over Lebanon on orders over $50</span>
+      <span>Certified organic &amp; beauty products</span>
+      <span>Tester perfumes available</span>
+      <span>Lebanon's first pheromonic set</span>
+      <span>Order on WhatsApp: 81 658 148</span>
+      <span>Free delivery all over Lebanon on orders over $50</span>
+      <span>Certified organic &amp; beauty products</span>
+      <span>Tester perfumes available</span>
+      <span>Lebanon's first pheromonic set</span>
+      <span>Order on WhatsApp: 81 658 148</span>
+    </div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#home" class="brand">
+        <img src="assets/logo.jpg" alt="Petina logo" />
+        <span class="brand__text">PETINA<small>Natural Products</small></span>
+      </a>
+
+      <nav class="nav" id="nav">
+        <a href="#home" class="nav__link active">Home</a>
+        <a href="#featured" class="nav__link">Featured</a>
+        <a href="#showcase" class="nav__link">Trending</a>
+        <a href="#brands" class="nav__link">Brands</a>
+        <a href="#pheromone" class="nav__link">Pheromone</a>
+        <a href="#shop" class="nav__link">Shop</a>
+        <a href="#about" class="nav__link">Our Story</a>
+        <a href="#reviews" class="nav__link">Reviews</a>
+        <a href="#contact" class="nav__link">Contact</a>
+      </nav>
+
+      <div class="header__actions">
+        <a href="https://www.instagram.com/petina_brand/" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+        </a>
+        <button class="icon-btn cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="hero__bg">
+        <div class="blob blob--1"></div>
+        <div class="blob blob--2"></div>
+        <div class="petals" id="petals"></div>
+      </div>
+
+      <div class="container hero__grid">
+        <div class="hero__content">
+          <span class="eyebrow hero-anim" style="--d:.1s">Certified Organic · Made with Love in Lebanon</span>
+          <h1 class="hero__title">
+            <span class="line"><span class="hero-anim" style="--d:.2s">Natural Perfumes</span></span>
+            <span class="line"><span class="hero-anim" style="--d:.35s">&amp; <em>Organic Beauty</em></span></span>
+          </h1>
+          <p class="hero__text hero-anim" style="--d:.65s">
+            Signature fragrances, Lebanon's first pheromone perfume set, and certified organic skin and body care.
+            Testers available. Delivery across Lebanon.
+          </p>
+          <div class="hero__cta hero-anim" style="--d:.8s">
+            <a href="#shop" class="btn btn--primary btn--shine">
+              Shop Now
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#pheromone" class="btn btn--ghost">Discover Pheromone Set</a>
+          </div>
+          <div class="hero__stats hero-anim" style="--d:.95s">
+            <div><strong data-count="58" data-suffix="K+">0</strong><span>Happy followers</span></div>
+            <div><strong data-count="100" data-suffix="%">0</strong><span>Organic certified</span></div>
+            <div><strong data-count="15" data-suffix="+">0</strong><span>Natural products</span></div>
+          </div>
+        </div>
+
+        <div class="hero__visual" id="heroVisual">
+          <div class="ring">
+            <svg viewBox="0 0 400 400">
+              <defs><path id="circlePath" d="M200,200 m-170,0 a170,170 0 1,1 340,0 a170,170 0 1,1 -340,0"/></defs>
+              <text><textPath href="#circlePath" textLength="1060" lengthAdjust="spacingAndGlyphs">Lip Tint · Lip Scrub · Brow Soap · Body Scrub · Hair Mist · Body Splash · Rose Water · Vitamin C · Musk Tahara · Natural Perfume ·</textPath></text>
+            </svg>
+          </div>
+          <div class="hero__img hero__img--main" data-depth="12">
+            <img src="https://images.unsplash.com/photo-1590736704728-f4730bb30770?w=900&q=80" alt="Petina signature perfume" />
+          </div>
+          <div class="hero__img hero__img--sm1" data-depth="28">
+            <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?w=500&q=80" alt="Amber perfume" />
+          </div>
+          <div class="hero__img hero__img--sm2" data-depth="-20">
+            <img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500&q=80" alt="Vitamin C serum" />
+          </div>
+          <div class="hero__badge" data-depth="35">
+            <img src="assets/logo.jpg" alt="" />
+            <div><strong>Tester available</strong><span>Smell before you buy</span></div>
+          </div>
+        </div>
+      </div>
+
+      </section>
+
+    <!-- ============ MARQUEE ============ -->
+    <div class="marquee">
+      <div class="marquee__track">
+        <span>Natural Perfume</span><i>✦</i><span>Musk Tahara</span><i>✦</i><span>Rose Water</span><i>✦</i><span>Body Splash</span><i>✦</i><span>Hair Mist</span><i>✦</i><span>Vitamin C</span><i>✦</i><span>Lip Tint</span><i>✦</i><span>Brow Soap</span><i>✦</i>
+        <span>Natural Perfume</span><i>✦</i><span>Musk Tahara</span><i>✦</i><span>Rose Water</span><i>✦</i><span>Body Splash</span><i>✦</i><span>Hair Mist</span><i>✦</i><span>Vitamin C</span><i>✦</i><span>Lip Tint</span><i>✦</i><span>Brow Soap</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ CATEGORIES ============ -->
+    <section class="section categories">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Shop by category</span>
+          <h2 class="section-title">Rituals for every <em>you</em></h2>
+        </div>
+        <div class="cat-grid">
+          <a href="#shop" class="cat-card reveal" data-filter="perfume" style="--d:0s">
+            <img src="https://images.unsplash.com/photo-1543422655-ac1c6ca993ed?w=600&q=80" alt="Perfumes" />
+            <div class="cat-card__body"><h3>Perfumes</h3><span>Explore →</span></div>
+          </a>
+          <a href="#shop" class="cat-card reveal" data-filter="pheromone" style="--d:.1s">
+            <img src="https://images.unsplash.com/photo-1622618991746-fe6004db3a47?w=600&q=80" alt="Pheromone" />
+            <div class="cat-card__body"><h3>Pheromone +18</h3><span>Explore →</span></div>
+          </a>
+          <a href="#shop" class="cat-card reveal" data-filter="body" style="--d:.2s">
+            <img src="https://images.unsplash.com/photo-1611930022073-b7a4ba5fcccd?w=600&q=80" alt="Body care" />
+            <div class="cat-card__body"><h3>Body Care</h3><span>Explore →</span></div>
+          </a>
+          <a href="#shop" class="cat-card reveal" data-filter="face" style="--d:.3s">
+            <img src="https://images.unsplash.com/photo-1617897903246-719242758050?w=600&q=80" alt="Face and lips" />
+            <div class="cat-card__body"><h3>Face &amp; Lips</h3><span>Explore →</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED CAROUSEL ============ -->
+    <section class="section featured" id="featured">
+      <div class="container">
+        <div class="section-head section-head--row reveal">
+          <div>
+            <span class="eyebrow">Best sellers</span>
+            <h2 class="section-title">Featured <em>favorites</em></h2>
+          </div>
+          <div class="carousel-nav">
+            <button class="round-btn" id="prevBtn" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <button class="round-btn" id="nextBtn" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+          </div>
+        </div>
+
+        <div class="carousel reveal">
+          <div class="carousel__track" id="carouselTrack"></div>
+        </div>
+        <div class="carousel__progress"><span id="carouselProgress"></span></div>
+      </div>
+    </section>
+
+    <!-- ============ PRODUCT SHOWCASE ============ -->
+    <section class="section showcase" id="showcase">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Product showcase</span>
+          <h2 class="section-title">What's <em>trending</em> now</h2>
+        </div>
+        <div class="showcase__tabs reveal" id="showcaseTabs">
+          <button class="sc-tab active" data-tab="best">Best Sellers</button>
+          <button class="sc-tab" data-tab="sale">On Sale</button>
+          <button class="sc-tab" data-tab="soldout">Sold Out</button>
+          <i class="sc-tab__ink" id="tabInk"></i>
+        </div>
+        <div class="showcase__layout">
+          <div class="showcase__hero reveal reveal--left" id="showcaseHero"></div>
+          <div class="showcase__list" id="showcaseList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BRANDS ============ -->
+    <section class="brands" id="brands">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Brands we carry</span>
+          <h2 class="section-title">Trusted <em>names</em>, one place</h2>
+        </div>
+        <div class="brands__grid" id="brandsGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PHEROMONE SPOTLIGHT ============ -->
+    <section class="spotlight" id="pheromone">
+      <div class="spotlight__glow"></div>
+      <div class="container spotlight__grid">
+        <div class="spotlight__media reveal reveal--left">
+          <div class="spotlight__frame">
+            <img src="https://images.unsplash.com/photo-1588405748880-12d1d2a59f75?w=900&q=80" alt="Petina Pheromone Set" />
+          </div>
+          <div class="spotlight__tag">Adults only · 18+</div>
+        </div>
+        <div class="spotlight__content reveal reveal--right">
+          <span class="eyebrow eyebrow--gold">A first in Lebanon</span>
+          <h2 class="section-title section-title--light">The <em>Pheromonic</em> Set</h2>
+          <p>Lebanon's first pheromone-infused perfume set. Warm amber, soft musk and a whisper of vanilla blend with pheromone notes that sit close to the skin, made to be noticed.</p>
+          <ul class="spotlight__list">
+            <li><span>01</span> Pheromone-infused, long-lasting formula</li>
+            <li><span>02</span> Includes perfume + body mist + travel spray</li>
+            <li><span>03</span> Elegant gift box, ready to surprise</li>
+          </ul>
+          <div class="spotlight__price">
+            <strong>$45</strong><del>$60</del><span class="pill">Save 25%</span>
+          </div>
+          <div class="hero__cta">
+            <button class="btn btn--gold btn--shine" data-add="pheromone-set">Add to Cart</button>
+            <button class="btn btn--ghost-light" data-quick="pheromone-set">View Details</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SHOP ============ -->
+    <section class="section shop" id="shop">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">The collection</span>
+          <h2 class="section-title">Shop <em>Petina</em></h2>
+          <p class="section-sub">Pure ingredients, honest prices. Add to cart and send your order straight to WhatsApp.</p>
+        </div>
+        <div class="filters reveal" id="filters">
+          <button class="filter active" data-filter="all">All</button>
+          <button class="filter" data-filter="perfume">Perfumes</button>
+          <button class="filter" data-filter="pheromone">Pheromone +18</button>
+          <button class="filter" data-filter="body">Body Care</button>
+          <button class="filter" data-filter="face">Face &amp; Lips</button>
+          <button class="filter" data-filter="hair">Hair</button>
+          <button class="filter" data-filter="sale">On Sale</button>
+        </div>
+        <div class="brand-filter reveal" id="brandFilter" hidden>
+          Showing brand: <b id="brandFilterName"></b> <button class="link-btn" id="brandFilterClear">Clear</button>
+        </div>
+        <div class="shop-grid" id="shopGrid"></div>
+      </div>
+    </section>
+
+    <!-- ============ WHY PETINA ============ -->
+    <section class="section why">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Why Petina</span>
+          <h2 class="section-title">Beauty that's <em>honest</em></h2>
+        </div>
+        <div class="why-grid">
+          <div class="why-card reveal" style="--d:0s">
+            <span class="why-card__num">01</span>
+            <h3>Certified Organic</h3>
+            <p>Clean, certified ingredients, gentle on skin and kind to nature.</p>
+          </div>
+          <div class="why-card reveal" style="--d:.1s">
+            <span class="why-card__num">02</span>
+            <h3>Testers Available</h3>
+            <p>Not sure about a scent? Ask for a tester and fall in love first.</p>
+          </div>
+          <div class="why-card reveal" style="--d:.2s">
+            <span class="why-card__num">03</span>
+            <h3>Delivery All Lebanon</h3>
+            <p>Fast delivery to every region, free on orders over $50.</p>
+          </div>
+          <div class="why-card reveal" style="--d:.3s">
+            <span class="why-card__num">04</span>
+            <h3>Order on WhatsApp</h3>
+            <p>Build your cart, hit checkout, and your order lands in our WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__media reveal reveal--left">
+          <div class="about__img about__img--a"><img src="https://images.unsplash.com/photo-1557827983-012eb6ea8dc1?w=800&q=80" alt="Perfume collection" /></div>
+          <div class="about__img about__img--b"><img src="https://images.unsplash.com/photo-1612817288484-6f916006741a?w=600&q=80" alt="Organic ingredients" /></div>
+          <div class="about__seal">
+            <svg viewBox="0 0 200 200">
+              <defs><path id="sealPath" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0"/></defs>
+              <text><textPath href="#sealPath">• 100% Natural • Certified Organic • Petina</textPath></text>
+            </svg>
+            <b class="ar">سر</b>
+          </div>
+        </div>
+        <div class="about__content reveal reveal--right">
+          <span class="eyebrow">Our story</span>
+          <h2 class="section-title">Every bottle holds a <em>secret</em></h2>
+          <p>Petina was born from a simple belief: what you put on your skin should be as pure as what grows in nature. The Arabic <b class="ar ar--inline">سر</b>, meaning "secret", sits at the heart of our sunflower because each formula holds one: natural ingredients, carefully chosen and lovingly made.</p>
+          <p>From our signature perfumes and Musk Tahara to rose water, scrubs and brow soap, every Petina product is certified organic and made for everyday rituals that feel special.</p>
+          <div class="about__counters">
+            <div><strong data-count="58" data-suffix="K">0</strong><span>Instagram family</span></div>
+            <div><strong data-count="15" data-suffix="+">0</strong><span>Natural formulas</span></div>
+            <div><strong data-count="1" data-suffix="st">0</strong><span>Pheromone set in Lebanon</span></div>
+          </div>
+          <a href="#shop" class="btn btn--primary btn--shine">Explore the collection</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTER BANNER ============ -->
+    <section class="tester reveal">
+      <div class="container tester__inner">
+        <div>
+          <span class="eyebrow eyebrow--gold">Try before you commit</span>
+          <h2>Perfume testers now available</h2>
+          <p>Order a tester of any Petina fragrance and find your signature scent with no guesswork.</p>
+        </div>
+        <button class="btn btn--gold btn--shine" data-add="tester-pack">Add Tester Pack · $8</button>
+      </div>
+    </section>
+
+    <!-- ============ REVIEWS ============ -->
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Feedback 2025</span>
+          <h2 class="section-title">Loved by our <em>community</em></h2>
+        </div>
+        <div class="reviews__slider reveal" id="reviewsSlider">
+          <div class="review active">
+            <div class="stars">★★★★★</div>
+            <p>"The pheromone set is unreal. I've never received so many compliments. It lasts all day and smells so elegant."</p>
+            <div class="review__author"><span>R</span><div><strong>Rana K.</strong><small>Beirut</small></div></div>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"Musk Tahara is now my everyday scent. Clean, soft, and gentle. I ordered the tester first and came back for the full size!"</p>
+            <div class="review__author"><span>M</span><div><strong>Maya H.</strong><small>Jounieh</small></div></div>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"The brow soap and lip scrub are game changers. Natural products that actually work, and the delivery was super fast."</p>
+            <div class="review__author"><span>L</span><div><strong>Lara S.</strong><small>Tripoli</small></div></div>
+          </div>
+          <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"Ordering on WhatsApp was so easy. The rose water and vitamin C serum made my skin glow in a week."</p>
+            <div class="review__author"><span>N</span><div><strong>Nour A.</strong><small>Saida</small></div></div>
+          </div>
+        </div>
+        <div class="reviews__dots" id="reviewDots"></div>
+      </div>
+    </section>
+
+    <!-- ============ INSTAGRAM ============ -->
+    <section class="section insta">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">@petina_brand</span>
+          <h2 class="section-title">Join <em>58.4K</em> on Instagram</h2>
+        </div>
+        <div class="insta-grid">
+          <a href="https://www.instagram.com/petina_brand/" target="_blank" rel="noopener" class="insta-item reveal" style="--d:0s"><img src="https://images.unsplash.com/photo-1622618991746-fe6004db3a47?w=500&q=80" alt="" /><span>View on Instagram</span></a>
+          <a href="https://www.instagram.com/petina_brand/" target="_blank" rel="noopener" class="insta-item reveal" style="--d:.08s"><img src="https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=500&q=80" alt="" /><span>View on Instagram</span></a>
+          <a href="https://www.instagram.com/petina_brand/" target="_blank" rel="noopener" class="insta-item reveal" style="--d:.16s"><img src="https://images.unsplash.com/photo-1590736704728-f4730bb30770?w=500&q=80" alt="" /><span>View on Instagram</span></a>
+          <a href="https://www.instagram.com/petina_brand/" target="_blank" rel="noopener" class="insta-item reveal" style="--d:.24s"><img src="https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=500&q=80" alt="" /><span>View on Instagram</span></a>
+          <a href="https://www.instagram.com/petina_brand/" target="_blank" rel="noopener" class="insta-item reveal" style="--d:.32s"><img src="https://images.unsplash.com/photo-1613521140785-e85e427f8002?w=500&q=80" alt="" /><span>View on Instagram</span></a>
+          <a href="https://www.instagram.com/petina_brand/" target="_blank" rel="noopener" class="insta-item reveal" style="--d:.4s"><img src="https://images.unsplash.com/photo-1599305090598-fe179d501227?w=500&q=80" alt="" /><span>View on Instagram</span></a>
+        </div>
+        <div class="center reveal"><a href="https://www.instagram.com/petina_brand/" target="_blank" rel="noopener" class="btn btn--ghost">Follow @petina_brand</a></div>
+      </div>
+    </section>
+
+    <!-- ============ FAQ + CONTACT ============ -->
+    <section class="section contact" id="contact">
+      <div class="container contact__grid">
+        <div class="reveal reveal--left">
+          <span class="eyebrow">Questions</span>
+          <h2 class="section-title">Good to <em>know</em></h2>
+          <div class="faq" id="faq">
+            <div class="faq__item">
+              <button class="faq__q">How do I place an order?<span>+</span></button>
+              <div class="faq__a"><p>Add your favorites to the cart, click <b>Checkout</b>, fill in your details and press <b>Send Order via WhatsApp</b>. Your full order is sent to us on WhatsApp and we confirm it right away.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q">Do you deliver all over Lebanon?<span>+</span></button>
+              <div class="faq__a"><p>Yes! We deliver to all regions. Delivery is $4, and free on orders over $50.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q">Can I try a perfume before buying?<span>+</span></button>
+              <div class="faq__a"><p>Absolutely. Tester perfumes are available for all our fragrances. Add the Tester Pack to your cart.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q">Are your products organic?<span>+</span></button>
+              <div class="faq__a"><p>Yes. Petina offers certified organic and beauty products made with natural ingredients.</p></div>
+            </div>
+            <div class="faq__item">
+              <button class="faq__q">Who can buy the pheromone set?<span>+</span></button>
+              <div class="faq__a"><p>The pheromonic set is for adults only (+18).</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-card reveal reveal--right">
+          <img src="assets/logo.jpg" alt="Petina" class="contact-card__logo" />
+          <h3>Let's talk scents</h3>
+          <p>Questions, gifts or custom bundles? We reply fast on WhatsApp.</p>
+          <a href="https://wa.me/96181658148" target="_blank" rel="noopener" class="contact-line">
+            <span class="contact-line__icon"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><div><small>WhatsApp / Call</small><strong>+961 81 658 148</strong></div>
+          </a>
+          <a href="https://www.instagram.com/petina_brand/" target="_blank" rel="noopener" class="contact-line">
+            <span class="contact-line__icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span><div><small>Instagram</small><strong>@petina_brand</strong></div>
+          </a>
+          <div class="contact-line">
+            <span class="contact-line__icon"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span><div><small>Delivery</small><strong>All over Lebanon</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <a href="#home" class="brand brand--light">
+          <img src="assets/logo.jpg" alt="Petina" />
+          <span class="brand__text">PETINA<small>Natural Products</small></span>
+        </a>
+        <p class="footer__about">Certified organic beauty and signature perfumes. Home of Lebanon's first pheromonic set.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#shop" data-filter-link="perfume">Perfumes</a>
+        <a href="#shop" data-filter-link="pheromone">Pheromone +18</a>
+        <a href="#shop" data-filter-link="body">Body Care</a>
+        <a href="#shop" data-filter-link="face">Face &amp; Lips</a>
+      </div>
+      <div>
+        <h4>Petina</h4>
+        <a href="#about">Our Story</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Get in touch</h4>
+        <a href="https://wa.me/96181658148" target="_blank" rel="noopener">+961 81 658 148</a>
+        <a href="https://www.instagram.com/petina_brand/" target="_blank" rel="noopener">Instagram</a>
+        <span>Lebanon 🇱🇧</span>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> Petina Natural Products. All rights reserved.</span>
+      <span>Demo website · Images for illustration</span>
+    </div>
+  </footer>
+
+  <!-- ============ FLOATING ============ -->
+  <a href="https://wa.me/96181658148" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp">
+    <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.8 1.2 3.2 1.4 3.4 2.4 3.6 5.8 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.3.2-1.5-.3-.2-.6-.4z"/></svg>
+  </a>
+  <button class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+
+  <!-- ============ CART DRAWER ============ -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="drawer__head">
+      <h3>Your Cart <span id="cartHeadCount">(0)</span></h3>
+      <button class="close-btn" id="closeCart" aria-label="Close">✕</button>
+    </div>
+    <div class="free-ship" id="freeShip">
+      <p id="freeShipText">Add $50 more for free delivery</p>
+      <div class="free-ship__bar"><span id="freeShipBar"></span></div>
+    </div>
+    <div class="drawer__body" id="cartItems"></div>
+    <div class="drawer__foot" id="cartFoot">
+      <div class="sum-row"><span>Subtotal</span><strong id="cartSubtotal">$0.00</strong></div>
+      <div class="sum-row"><span>Delivery</span><strong id="cartDelivery">$4.00</strong></div>
+      <div class="sum-row sum-row--total"><span>Total</span><strong id="cartTotal">$0.00</strong></div>
+      <button class="btn btn--primary btn--block btn--shine" id="checkoutBtn">Checkout</button>
+      <button class="link-btn" id="clearCart">Clear cart</button>
+    </div>
+  </aside>
+
+  <!-- ============ CHECKOUT MODAL ============ -->
+  <div class="modal" id="checkoutModal" aria-hidden="true">
+    <div class="modal__box modal__box--wide">
+      <button class="close-btn modal__close" data-close>✕</button>
+      <div class="checkout" id="checkoutView">
+        <form class="checkout__form" id="checkoutForm" novalidate>
+          <h3>Checkout</h3>
+          <p class="muted">Fill in your details and we'll send your order to Petina on WhatsApp.</p>
+          <div class="field-row">
+            <label class="field"><span>Full name *</span><input name="name" required placeholder="e.g. Rana Khoury" /></label>
+            <label class="field"><span>Phone *</span><input name="phone" required type="tel" placeholder="e.g. 03 123 456" /></label>
+          </div>
+          <div class="field-row">
+            <label class="field"><span>Region *</span>
+              <select name="region" required>
+                <option value="">Select region</option>
+                <option>Beirut</option><option>Mount Lebanon</option><option>North Lebanon</option><option>South Lebanon</option><option>Bekaa</option><option>Nabatieh</option><option>Akkar</option><option>Baalbek-Hermel</option><option>Keserwan-Jbeil</option>
+              </select>
+            </label>
+            <label class="field"><span>City / Area *</span><input name="city" required placeholder="e.g. Hamra" /></label>
+          </div>
+          <label class="field"><span>Full address *</span><input name="address" required placeholder="Street, building, floor" /></label>
+          <div class="field"><span>Payment method</span>
+            <div class="radio-group">
+              <label><input type="radio" name="payment" value="Cash on Delivery" checked /><span>Cash on Delivery</span></label>
+              <label><input type="radio" name="payment" value="Whish Money" /><span>Whish Money</span></label>
+              <label><input type="radio" name="payment" value="OMT" /><span>OMT</span></label>
+            </div>
+          </div>
+          <label class="field"><span>Order notes</span><textarea name="notes" rows="2" placeholder="Gift wrap, delivery time, preferred tester…"></textarea></label>
+          <label class="check"><input type="checkbox" name="age" id="ageCheck" /> <span>I confirm I am 18+ (required for pheromone products)</span></label>
+          <p class="form-error" id="formError"></p>
+          <button type="submit" class="btn btn--wa btn--block btn--shine">
+            <svg viewBox="0 0 32 32"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z"/></svg>
+            Send Order via WhatsApp
+          </button>
+        </form>
+        <div class="checkout__summary">
+          <h4>Order summary</h4>
+          <div id="summaryItems" class="summary-items"></div>
+          <div class="sum-row"><span>Subtotal</span><strong id="sumSubtotal">$0</strong></div>
+          <div class="sum-row"><span>Delivery</span><strong id="sumDelivery">$0</strong></div>
+          <div class="sum-row sum-row--total"><span>Total</span><strong id="sumTotal">$0</strong></div>
+        </div>
+      </div>
+      <div class="success" id="successView" hidden>
+        <div class="success__check"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-16"/></svg></div>
+        <h3>Thank you</h3>
+        <p>Your order <b id="orderId"></b> has been prepared and WhatsApp is opening. Just press <b>Send</b> in WhatsApp to confirm it with Petina.</p>
+        <a href="#" class="btn btn--wa" id="resendWa" target="_blank" rel="noopener">WhatsApp didn't open? Tap here</a>
+        <button class="link-btn" data-close>Continue shopping</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ QUICK VIEW MODAL ============ -->
+  <div class="modal" id="quickModal" aria-hidden="true">
+    <div class="modal__box modal__box--wide">
+      <button class="close-btn modal__close" data-close>✕</button>
+      <div class="quick" id="quickContent"></div>
+    </div>
+  </div>
+
+  <!-- ============ TOAST ============ -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
